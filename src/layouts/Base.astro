@@ -164,7 +164,9 @@ const isCurrent = (href: string) =>
       const colors = ['var(--ul-1)', 'var(--ul-2)', 'var(--ul-3)', 'var(--ul-4)'];
       const random = () => colors[Math.floor(Math.random() * colors.length)];
       const paint = () =>
-        document.querySelectorAll('a').forEach((a) => (a.style.textDecorationColor = random()));
+        document
+          .querySelectorAll('a:not(.btn)')
+          .forEach((a) => (a.style.textDecorationColor = random()));
       paint();
       document.querySelectorAll('a, button').forEach((e) => e.addEventListener('mouseover', paint));
     </script>

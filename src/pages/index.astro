@@ -2,11 +2,16 @@
 import Base from '../layouts/Base.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import { getCollection } from 'astro:content';
+import { byOrder } from '../lib/projects';
 
-const projects = (await getCollection('projects')).sort((a, b) => b.data.year - a.data.year).slice(0, 2);
+const projects = (await getCollection('projects', ({ data }) => data.featured)).sort(byOrder);
 ---
 
-<Base lang="pt-BR" title="Samuel Bernardo — Desenvolvedor de software" description="Desenvolvedor de software. Transformo ideias e problemas em soluções digitais, do primeiro código ao deploy.">
+<Base
+  lang="pt-BR"
+  title="Samuel Bernardo — Desenvolvedor backend / full-stack"
+  description="Desenvolvedor backend / full-stack em Florianópolis. Construo APIs, sites e automações, do primeiro código ao deploy."
+>
   <section class="pt-14 pb-10">
     <button
       type="button"
@@ -28,27 +33,42 @@ const projects = (await getCollection('projects')).sort((a, b) => b.data.year - 
       Samuel Bernardo
     </h1>
     <p class="rise rise-3 mt-4 max-w-[58ch] text-[1.05rem] text-soft italic">
-      Desenvolvedor de software. Transformo ideias e problemas em soluções digitais, do primeiro código ao deploy.
+      Desenvolvedor backend / full-stack em Florianópolis. Construo APIs, sites e automações, do primeiro código ao deploy.
     </p>
   </section>
 
-  <section class="rise rise-3 space-y-5 text-[1.05rem]">
-    <p>
-      Meu objetivo é ajudar pessoas e negócios a criar produtos digitais, automatizar processos e transformar necessidades em ferramentas que funcionam.
+  <section class="rise rise-3">
+    <p class="max-w-[58ch] text-[1.05rem]">
+      Ajudo pequenos negócios a ter um site que traz clientes e a automatizar tarefas repetitivas. E procuro minha próxima vaga como desenvolvedor backend ou full-stack júnior.
     </p>
-    <p>
-      Por aqui você pode conhecer <a href="/portfolio">o que já construí</a>, descobrir <a href="/servicos">como posso ajudar</a> e falar <a href="/contato">comigo</a>.
+
+    <div class="mt-7 flex flex-col gap-3 sm:flex-row">
+      <a
+        href="/servicos"
+        class="btn btn-solid inline-flex w-full items-center justify-center gap-2 rounded-md border border-ink bg-ink px-4 py-2 font-bold text-paper transition-colors sm:w-auto"
+      >
+        quero um serviço <span aria-hidden="true">→</span>
+      </a>
+      <a
+        href="/portfolio"
+        class="btn inline-flex w-full items-center justify-center gap-2 rounded-md border border-line px-4 py-2 font-bold transition-colors hover:border-accent hover:text-accent sm:w-auto"
+      >
+        sou recrutador <span aria-hidden="true">→</span>
+      </a>
+    </div>
+
+    <p class="mt-4 font-mono text-xs text-soft">
+      <a href="/en" hreflang="en" lang="en">recruiter? english version →</a>
     </p>
-    <a href="/contato" class="inline-flex w-fit items-center gap-2 rounded-md border border-line px-4 py-2 font-bold transition-colors hover:border-accent hover:text-accent"><span aria-hidden="true">👷‍♂️</span>Tem uma ideia, um projeto ou um problema para resolver?</a>
   </section>
 
   <section class="mt-16">
-    <h2 class="text-xl font-bold tracking-tight">Projetos</h2>
+    <h2 class="text-xl font-bold tracking-tight">Projetos em destaque</h2>
     <ul class="mt-6 space-y-5">
       {projects.map((p, i) => <ProjectCard project={p} index={i} lang="pt-BR" />)}
     </ul>
     <p class="mt-5 font-mono text-xs">
-      <a href="/portfolio">ver todos os projetos</a>
+      <a href="/portfolio">ver portfólio completo</a>
     </p>
   </section>
 </Base>

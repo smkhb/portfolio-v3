@@ -9,8 +9,10 @@ interface Props {
 }
 
 const { project, index, tag = 'h3', lang = 'en' } = Astro.props;
-const { title, description, url, repo, year, tags } = project.data;
-const codeLabel = lang.startsWith('pt') ? 'código' : 'code';
+const { title, description, descriptionPt, url, repo, year, tags } = project.data;
+const isPt = lang.startsWith('pt');
+const codeLabel = isPt ? 'código' : 'code';
+const text = isPt ? descriptionPt : description;
 
 const hues = [235, 190, 330, 25, 265, 155];
 const h = hues[index % hues.length];
@@ -28,7 +30,7 @@ const Tag = tag;
     <span class="font-mono text-xs text-soft">{year}</span>
   </div>
 
-  <p class="mt-2 text-sm leading-relaxed text-soft">{description}</p>
+  <p class="mt-2 text-sm leading-relaxed text-soft">{text}</p>
 
   <div class="mt-4 flex flex-wrap items-center gap-x-2 gap-y-2 font-mono text-xs">
     <span class="dot size-2.5 shrink-0 rounded-full" aria-hidden="true"></span>

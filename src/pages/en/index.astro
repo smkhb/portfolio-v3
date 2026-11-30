@@ -2,8 +2,9 @@
 import Base from '../../layouts/Base.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
 import { getCollection } from 'astro:content';
+import { byOrder } from '../../lib/projects';
 
-const projects = (await getCollection('projects')).sort((a, b) => b.data.year - a.data.year);
+const projects = (await getCollection('projects')).sort(byOrder);
 ---
 
 <Base lang="en" title="Projects — Samuel Bernardo" description="Projects I have built, maintained or contributed to.">
