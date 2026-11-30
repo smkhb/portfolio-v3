@@ -123,6 +123,13 @@ footer a.btn-solid:hover {
   outline-offset: 3px;
 }
 
+/* O controle de idioma é um comando, não um link de página: sem sublinhado. */
+header nav a.terminal-control,
+header nav a.terminal-control:hover,
+header nav a.terminal-control:focus-visible {
+  text-decoration-line: none;
+}
+
 /* Janela de terminal: as linhas só ficam ocultas quando o JS liga a animação. */
 .stack-term[data-animate='on'] .line {
   opacity: 0;
