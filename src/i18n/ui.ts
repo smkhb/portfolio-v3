@@ -29,17 +29,21 @@ export const languageSwitch: Record<string, string> = {
 export const ui = {
   en: {
     skip: 'Skip to content',
-    role: 'Software Developer',
+    role: 'Backend / Full-stack Developer',
     madeWith: 'Made with',
     switchTo: 'PT',
     nav: { portfolio: 'portfolio', stack: 'stack', contact: 'contact' },
+    theme: { dark: 'dark', light: 'light', toggle: 'Switch to light theme' },
+    downloadResume: 'download resume',
   },
   pt: {
     skip: 'Ir para o conteúdo',
-    role: 'Desenvolvedor',
+    role: 'Desenvolvedor backend / full-stack',
     madeWith: 'Feito com',
     switchTo: 'EN',
     nav: { portfolio: 'portfólio', services: 'serviços', stack: 'stack', contact: 'contato' },
+    theme: { dark: 'escuro', light: 'claro', toggle: 'Mudar para o tema claro' },
+    downloadResume: 'baixar currículo',
   },
 };
 

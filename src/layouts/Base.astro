@@ -127,11 +127,11 @@ const isCurrent = (href: string) =>
               type="button"
               id="theme-toggle"
               aria-pressed="false"
-              aria-label={pt ? 'Mudar para o tema claro' : 'Switch to light theme'}
+              aria-label={t.theme.toggle}
               class="cursor-pointer font-mono text-xs text-soft"
             >
-              <span data-theme-label="dark" class="font-bold">{pt ? 'escuro' : 'dark'}</span>{" "}/{" "}
-              <span data-theme-label="light">{pt ? 'claro' : 'light'}</span>
+              <span data-theme-label="dark" class="font-bold">{t.theme.dark}</span>{" "}/{" "}
+              <span data-theme-label="light">{t.theme.light}</span>
             </button>
             <a
               href={switchHref}
