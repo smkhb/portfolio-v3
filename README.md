@@ -6,22 +6,23 @@
 [![Astro](https://img.shields.io/badge/Astro-7-BC52EE?logo=astro&logoColor=white)](https://astro.build)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
-[![Cloudflare Pages](https://img.shields.io/badge/Cloudflare_Pages-F38020?logo=cloudflarepages&logoColor=white)](https://pages.cloudflare.com)
+[![Cloudflare](https://img.shields.io/badge/Cloudflare_Workers-F38020?logo=cloudflare&logoColor=white)](https://workers.cloudflare.com)
 
-> 🪙 Samuel Bernardo's personal portfolio — a fast, dark-only static site built with Astro, TypeScript and Tailwind CSS and published on Cloudflare Pages.
+> 🪙 Samuel Bernardo's personal portfolio — a fast, static site built with Astro, TypeScript and Tailwind CSS and published on Cloudflare.
 
-Fixed dark theme (`#141414`). Links keep the text color with a colored underline, randomly picked from green, pink, blue and yellow on each load and on each hover (same behavior as Cassidy's blahg, which served as inspiration). The profile picture spins like a 3D coin on hover and click.
+Dark theme by default (`#141414`), with an optional light theme that persists in `localStorage`. Links keep the text color with a colored underline, randomly picked from green, pink, blue and yellow on each load and on each hover (same behavior as Cassidy's blahg, which served as inspiration). The profile picture spins like a 3D coin on hover and click.
 
 ## ✨ Features
 
-- 🎨 **Dark-only design** with a `#141414` background and iA Writer Mono (400/700)
+- 🎨 **Dark by default, light optional** — `#141414` background, iA Writer Mono (400/700), toggle in the header
 - 🔗 **Random underline colors** re-drawn on every hover, no background or text-color change
 - 🪙 **3D coin flip** on the profile picture and a rolling brand name in the header
-- 🎬 **Entrance animations** (`rise` / `reveal`) on every page
-- 📝 **Content collections** for blog posts and projects, with drafts and tags
-- 🌎 **Blog in English and Portuguese**: English is the default, and each post can have a Portuguese version at `/pt/blog/<slug>`, with a switch link between them
+- 🎬 **Entrance animations** (`rise` / `reveal`) on every page, disabled under `prefers-reduced-motion`
+- 📝 **Content collections** for projects, with Portuguese descriptions and highlights
+- 🌎 **Portuguese at the root, English under `/en`** — `/en` is the recruiter-facing portfolio
+- 🧾 **Services page** (`/servicos`, Portuguese only) with prices and per-service WhatsApp links
 - 📦 **Zero JavaScript frameworks** — static HTML, a few inline scripts, no hydration
-- 🚀 **Static output** ready for Cloudflare Pages
+- 🚀 **Static output** ready for Cloudflare Workers static assets
 
 ## 🧰 Tech stack
 
@@ -32,7 +33,7 @@ Fixed dark theme (`#141414`). Links keep the text color with a colored underline
 | Styling | Tailwind CSS 4, custom CSS tokens |
 | Fonts | iA Writer Mono (`@fontsource`) |
 | Package manager | pnpm |
-| Hosting | Cloudflare Pages |
+| Hosting | Cloudflare Workers static assets |
 
 ## 🚀 Commands
 
@@ -59,11 +60,9 @@ colors at the top of the script and run it again. Every page uses one of the two
 | --- | --- |
 | Name, email, social links | `src/config/site.ts` |
 | Home text (bio) | `src/pages/index.astro` |
-| Services text | `src/pages/services.astro` |
-| Tools on the Stack page | `src/pages/stack.astro` |
+| Services text and prices | `src/pages/servicos.astro`, `src/components/servicos/*`, `src/config/services.ts` |
+| Tools on the Stack page | `src/pages/stack.astro` and `src/pages/en/stack.astro` |
 | Projects | `src/content/projects/*.md` |
-| Blog posts (English) | `src/content/posts/en/*.md` |
-| Blog posts (Portuguese) | `src/content/posts/pt/*.md` |
 | Colors and fonts | `src/styles/global.css` (variables in `:root`) |
 
 ### ➕ Add a project
@@ -84,31 +83,18 @@ featured: false
 Free text about the project.
 ```
 
-### ✍️ Publish a post
+### ✍️ Add a project description in Portuguese
 
-Create a file in `src/content/posts/en/` with `title`, `description`, `pubDate` and `tags` in the header. The file name becomes the URL: `my-post.md` -> `/blog/my-post`. Use `draft: true` for drafts.
+Projects live in `src/content/projects/`. The shared fields (`title`, `description`, `tags`) are in English; add `descriptionPt`, `highlightsPt` and `status` to show Portuguese copy on `/portfolio`. `/en` always uses the English fields.
 
-### 🌎 Add a Portuguese version
+## ☁️ Deploy on Cloudflare
 
-Create a file with the **same name** in `src/content/posts/pt/`, for example `src/content/posts/pt/my-post.md`. The language comes from the folder, so no `lang` field is needed.
+The repository ships a `wrangler.jsonc` that publishes `./dist` as Workers static assets with `not_found_handling: "404-page"`. `public/_redirects` is copied into `dist/` and read by Cloudflare for the 301s.
 
-- The English post gets a **Português** link, pointing to `/pt/blog/my-post`.
-- The Portuguese post gets an **English** link back to `/blog/my-post`.
-- A post without a translation shows no switch link.
-- Portuguese posts are listed only in `/pt/blog`, and English posts only in `/blog`.
-
-## ☁️ Deploy on Cloudflare Pages (recommended)
-
-1. Push this repository to GitHub.
-2. In the Cloudflare dashboard: **Workers & Pages -> Create -> Pages -> Connect to Git**, and select the repository.
-3. In the build settings:
-   - Framework preset: **Astro**
-   - Build command: `pnpm build`
-   - Build output directory: `dist`
-4. Under **Environment variables**, add `NODE_VERSION` with the value `22` (or higher).
-5. Deploy. After that, every `git push` to the main branch publishes automatically.
-
-To use your own domain: **Pages -> your project -> Custom domains** and follow the dashboard steps.
+```bash
+pnpm build
+npx wrangler deploy
+```
 
 ### 🔁 Alternatives
 
@@ -121,12 +107,14 @@ To use your own domain: **Pages -> your project -> Custom domains** and follow t
 ```
 src/
   config/site.ts        identity and links
-  content/posts/en/     blog posts in English (Markdown)
-  content/posts/pt/     blog posts in Portuguese (Markdown)
+  config/services.ts    prices, WhatsApp messages and whatsappLink()
   content/projects/     projects (Markdown)
-  layouts/Base.astro    header, footer, scripts, <html lang>
-  lib/dates.ts          date formatting (en-US or pt-BR)
-  pages/                one page per section
-  pages/pt/blog/        Portuguese blog index and posts
+  components/servicos/  sections of /servicos
+  i18n/ui.ts            interface strings (pt/en), routes and language switch
+  i18n/alternates.ts    hreflang pairs
+  layouts/Base.astro    header, footer, scripts, <html lang>, SEO
+  pages/                Portuguese pages at the root, plus 404
+  pages/en/             English pages (/en, /en/stack, /en/contact)
   styles/global.css     design tokens (colors, fonts, animation)
+scripts/og.mjs          generates public/og.png and public/og-en.png
 ```

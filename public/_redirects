@@ -1,23 +1,31 @@
 # Redirects 301 do redesign. Ordem importa: estáticas antes das dinâmicas.
 # Cloudflare Workers Static Assets lê este arquivo em public/ e não o serve.
+# Nenhuma regra repassa o resto do caminho: o destino é sempre uma página que existe.
 
 /services        /servicos        301
-/services/*      /servicos/:splat 301
+/services/*      /servicos        301
 /pt/services     /servicos        301
-/pt/services/*   /servicos/:splat 301
+/pt/services/*   /servicos        301
 
-/projects        /portfolio       301
-/projects/*      /portfolio/:splat 301
+/projects        /en              301
+/projects/*      /en              301
 /pt/projects     /portfolio       301
-/pt/projects/*   /portfolio/:splat 301
+/pt/projects/*   /portfolio       301
 
-/contact         /contato         301
+/contact         /en/contact      301
+/contact/*       /en/contact      301
 /pt/contact      /contato         301
+/pt/contact/*    /contato         301
 
 /blog            /                301
 /blog/*          /                301
 /pt/blog         /                301
 /pt/blog/*       /                301
 
+/pt/stack        /stack           301
+/pt/stack/*      /stack           301
+/pt/portfolio    /portfolio       301
+/pt/portfolio/*  /portfolio       301
+
 /pt              /                301
-/pt/*            /:splat          301
+/pt/*            /                301
