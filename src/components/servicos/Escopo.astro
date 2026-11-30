@@ -41,9 +41,9 @@ const extras = [
 ];
 ---
 
-<section id="escopo" class="py-20 md:py-28" aria-labelledby="escopo-heading">
+<section id="escopo" class="py-10 md:py-14" aria-labelledby="escopo-heading">
   <h2 id="escopo-heading" class="reveal text-2xl font-bold tracking-tight md:text-3xl">
-    Seu site profissional, do seu jeito.
+    <span aria-hidden="true">📦</span> Seu site profissional, do seu jeito.
   </h2>
   <p class="reveal mt-3 text-sm text-soft">
     Escolha a solução ideal para apresentar seu negócio com profissionalismo.
@@ -54,19 +54,19 @@ const extras = [
       pacotes.map((pacote, i) => (
         <article
           class:list={[
-            'reveal flex flex-col rounded-lg border p-6 md:p-8',
-            pacote.destaque ? 'border-accent' : 'border-line',
+            'reveal flex flex-col rounded-lg border p-6',
+            pacote.destaque ? 'border-ink' : 'border-line',
           ]}
           style={`--delay:${i * 70}ms`}
         >
           <div class="flex items-baseline justify-between gap-3">
             <h3 class="text-lg font-bold tracking-tight">{pacote.nome}</h3>
             {pacote.destaque && (
-              <span class="font-mono text-xs whitespace-nowrap text-accent">mais completo</span>
+              <span class="font-mono text-xs font-bold whitespace-nowrap text-ink">mais completo</span>
             )}
           </div>
           <p class="mt-4 font-mono text-xs text-soft">A partir de</p>
-          <p class="mt-1 text-3xl font-bold tracking-tight text-accent md:text-4xl">{pacote.preco}</p>
+          <p class="mt-1 text-3xl font-bold tracking-tight text-ink md:text-4xl">{pacote.preco}</p>
           <ul class="mt-6 space-y-3">
             {pacote.itens.map((item) => (
               <li class="flex items-start gap-2 text-sm text-soft">
@@ -75,7 +75,7 @@ const extras = [
               </li>
             ))}
           </ul>
-          <div class="mt-auto pt-8">
+          <div class="mt-auto pt-6">
             <a
               href={whatsappLink(pacote.interesse)}
               class="btn btn-solid flex min-h-[44px] w-full items-center justify-center rounded-md border border-ink bg-ink px-4 py-3 text-center text-sm font-bold text-paper transition-colors"
@@ -88,13 +88,13 @@ const extras = [
     }
   </div>
 
-  <p class="reveal mt-6 max-w-3xl text-xs leading-relaxed text-soft">
+  <p class="reveal mt-6 max-w-[72ch] text-xs leading-relaxed text-soft">
     Os preços são valores de partida e podem variar conforme o escopo. Pagamento: 50% no início e
     50% na entrega. Domínio, hospedagem, manutenção recorrente e serviços de terceiros não estão
     inclusos.
   </p>
 
-  <div class="reveal mt-12 border-t border-line pt-8">
+  <div class="reveal mt-10 border-t border-line pt-8">
     <h3 class="font-mono text-xs tracking-wide text-soft uppercase">Adicionais</h3>
     <ul class="mt-4 divide-y divide-line">
       {

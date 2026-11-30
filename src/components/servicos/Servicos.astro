@@ -14,6 +14,7 @@ const principais = [
     ],
     botao: 'Quero meu site',
     interesse: 'site',
+    icone: '🌐',
   },
   {
     titulo: 'Landing Pages',
@@ -28,6 +29,7 @@ const principais = [
     nota: 'Redação completa, integrações avançadas e animações elaboradas são orçadas à parte.',
     botao: 'Quero minha landing page',
     interesse: 'landing',
+    icone: '🚀',
   },
 ] as const;
 
@@ -38,6 +40,7 @@ const complementares = [
       'Responda dúvidas, organize contatos e qualifique clientes com opção de encaminhar a conversa para atendimento humano.',
     botao: 'Automatizar meu atendimento',
     interesse: 'chatbot',
+    icone: '💬',
   },
   {
     titulo: 'Automações & Integrações com IA',
@@ -45,6 +48,7 @@ const complementares = [
       'Conecte ferramentas e sistemas para automatizar tarefas repetitivas e organizar informações.',
     botao: 'Quero automatizar',
     interesse: 'automation',
+    icone: '⚙️',
   },
   {
     titulo: 'Manutenção e Consultoria',
@@ -52,39 +56,36 @@ const complementares = [
       'Corrija problemas, melhore projetos existentes e tenha orientação técnica para decidir os próximos passos.',
     botao: 'Preciso de suporte',
     interesse: 'maintenance',
+    icone: '🔧',
   },
 ] as const;
 
 const grupos = [
-  { servicos: principais, grid: 'md:grid-cols-2' },
-  { servicos: complementares, grid: 'md:grid-cols-3' },
+  { servicos: principais },
+  { servicos: complementares },
 ];
 ---
 
-<section id="servicos" class="py-20 md:py-28" aria-labelledby="servicos-heading">
+<section id="servicos" class="py-10 md:py-14" aria-labelledby="servicos-heading">
   <h2 id="servicos-heading" class="reveal text-2xl font-bold tracking-tight md:text-3xl">
-    O que eu faço
+    <span aria-hidden="true">🛠️</span> O que eu faço
   </h2>
-  <p class="reveal mt-3 max-w-lg text-sm text-soft">
+  <p class="reveal mt-3 max-w-[72ch] text-sm text-soft">
     Do seu primeiro site à automação de tarefas do dia a dia.
   </p>
   {
     grupos.map((grupo, index) => (
-      <div
-        class:list={[
-          'grid grid-cols-1 gap-6',
-          grupo.grid,
-          index === 0 ? 'mt-10' : 'mt-6',
-        ]}
-      >
+      <div class:list={['grid grid-cols-1 gap-6', index === 0 ? 'mt-10' : 'mt-6']}>
         {grupo.servicos.map((servico, i) => (
           <article
             class="reveal flex flex-col rounded-lg border border-line p-6"
             style={`--delay:${i * 70}ms`}
           >
-            <h3 class="text-lg font-bold tracking-tight">{servico.titulo}</h3>
-            <p class="mt-2 text-sm leading-relaxed text-soft">{servico.descricao}</p>
-            <p class="mt-4 font-mono text-sm text-accent">
+            <h3 class="text-lg font-bold tracking-tight">
+              <span aria-hidden="true">{servico.icone}</span> {servico.titulo}
+            </h3>
+            <p class="mt-2 max-w-[72ch] text-sm leading-relaxed text-soft">{servico.descricao}</p>
+            <p class="mt-4 font-mono text-sm font-bold text-ink">
               {'preco' in servico ? servico.preco : 'Sob orçamento'}
             </p>
             {'itens' in servico && (
@@ -103,7 +104,7 @@ const grupos = [
             <div class="mt-auto pt-6">
               <a
                 href={whatsappLink(servico.interesse)}
-                class="btn inline-flex min-h-[44px] items-center rounded-md border border-line px-4 py-2 text-xs font-bold transition-colors hover:border-accent hover:text-accent"
+                class="btn inline-flex min-h-[44px] items-center rounded-md border border-line px-4 py-2 text-xs font-bold transition-colors hover:border-ink hover:text-ink"
               >
                 {servico.botao}
               </a>

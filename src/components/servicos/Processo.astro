@@ -19,18 +19,18 @@ const etapas = [
 ];
 ---
 
-<section id="processo" class="py-20 md:py-28" aria-labelledby="processo-heading">
+<section id="processo" class="py-10 md:py-14" aria-labelledby="processo-heading">
   <h2 id="processo-heading" class="reveal text-2xl font-bold tracking-tight md:text-3xl">
-    Como funciona
+    <span aria-hidden="true">🧭</span> Como funciona
   </h2>
-  <p class="reveal mt-3 max-w-lg text-sm text-soft">Um processo simples, sem surpresas.</p>
-  <ol class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
+  <p class="reveal mt-3 max-w-[72ch] text-sm text-soft">Um processo simples, sem surpresas.</p>
+  <ol class="mt-10 border-t border-line">
     {
       etapas.map((e, i) => (
-        <li class="reveal" style={`--delay:${i * 70}ms`}>
+        <li class="reveal border-b border-line py-5" style={`--delay:${i * 70}ms`}>
           <span class="font-mono text-xs text-soft">{e.numero}</span>
           <h3 class="mt-2 font-bold tracking-tight">{e.titulo}</h3>
-          <p class="mt-1 text-sm leading-relaxed text-soft">{e.descricao}</p>
+          <p class="mt-1 max-w-[72ch] text-sm leading-relaxed text-soft">{e.descricao}</p>
         </li>
       ))
     }

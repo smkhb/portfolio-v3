@@ -15,9 +15,11 @@ const perfis = [
 ];
 ---
 
-<section class="py-20 md:py-28" aria-labelledby="publico-heading">
-  <h2 id="publico-heading" class="reveal text-2xl font-bold tracking-tight md:text-3xl">Para quem é</h2>
-  <p class="reveal mt-3 max-w-lg text-sm text-soft">
+<section class="py-10 md:py-14" aria-labelledby="publico-heading">
+  <h2 id="publico-heading" class="reveal text-2xl font-bold tracking-tight md:text-3xl">
+    <span aria-hidden="true">🎯</span> Para quem é
+  </h2>
+  <p class="reveal mt-3 max-w-[72ch] text-sm text-soft">
     Se você se encaixa em um desses perfis, posso te ajudar.
   </p>
   <ul class="mt-10 border-t border-line">
@@ -25,7 +27,7 @@ const perfis = [
       perfis.map((p, i) => (
         <li class="reveal border-b border-line py-5" style={`--delay:${i * 60}ms`}>
           <h3 class="font-bold tracking-tight">{p.titulo}</h3>
-          <p class="mt-1 text-sm leading-relaxed text-soft">{p.descricao}</p>
+          <p class="mt-1 max-w-[72ch] text-sm leading-relaxed text-soft">{p.descricao}</p>
         </li>
       ))
     }
