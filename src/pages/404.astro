@@ -2,20 +2,34 @@
 import Base from '../layouts/Base.astro';
 ---
 
-<Base lang="en" title="Page not found — Samuel Bernardo" description="This page does not exist." altHref="/" noindex={true}>
+<Base
+  lang="pt-BR"
+  title="Página não encontrada — Samuel Bernardo"
+  description="Esta página não existe."
+  noindex={true}
+>
   <section class="rise py-24 text-center">
     <p class="font-mono text-sm text-soft">error 404</p>
-    <h1 class="rise rise-2 mt-3 text-4xl font-bold tracking-tight">Page not found</h1>
+    <h1 class="rise rise-2 mt-3 text-4xl font-bold tracking-tight">Página não encontrada</h1>
     <p class="rise rise-3 mx-auto mt-4 max-w-[46ch] leading-relaxed text-soft">
-      The address you opened does not exist or has moved.
+      O endereço que você abriu não existe ou mudou de lugar.
     </p>
-    <p class="mt-8">
+    <p class="rise rise-3 mt-3 font-mono text-xs text-soft">
+      This page does not exist. <a href="/en" hreflang="en" lang="en">go to the english version →</a>
+    </p>
+    <div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
       <a
-        class="rounded-md px-5 py-2.5 font-bold transition-opacity hover:opacity-85"
         href="/"
+        class="btn btn-solid inline-flex min-h-[44px] w-full items-center justify-center rounded-md border border-ink bg-ink px-5 py-3 text-sm font-bold text-paper transition-colors sm:w-auto"
       >
-        Back to home
+        voltar para a home
       </a>
-    </p>
+      <a
+        href="/en"
+        class="btn inline-flex min-h-[44px] w-full items-center justify-center rounded-md border border-line px-5 py-3 text-sm font-bold transition-colors hover:border-accent hover:text-accent sm:w-auto"
+      >
+        english home
+      </a>
+    </div>
   </section>
 </Base>

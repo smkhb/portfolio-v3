@@ -33,7 +33,7 @@ import { SITE } from '../../config/site';
     </div>
   </section>
 
-  <section class="reveal mt-12" style="--delay: 0.14s">
+  <section class="reveal mt-12" style="--delay: 0.21s">
     <p class="font-mono text-xs text-soft">socials</p>
     <ul class="mt-2 divide-y divide-line border-y border-line">
       {
@@ -47,6 +47,19 @@ import { SITE } from '../../config/site';
         ))
       }
     </ul>
+  </section>
+
+  <section class="reveal mt-12" style="--delay: 0.28s">
+    <p class="font-mono text-xs text-soft">resume</p>
+    <p class="mt-2">
+      <a
+        href={SITE.cv.en}
+        class="btn btn-solid inline-flex min-h-[44px] items-center justify-center rounded-md border border-ink bg-ink px-5 py-3 text-sm font-bold text-paper transition-colors"
+        download
+      >
+        download resume (PDF)
+      </a>
+    </p>
   </section>
 </Base>
 

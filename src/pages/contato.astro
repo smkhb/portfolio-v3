@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { SITE } from '../config/site';
+import { whatsappLink } from '../config/services';
 ---
 
 <Base lang="pt-BR" title="Contato — Samuel Bernardo" description="Como falar comigo: e-mail e redes sociais.">
@@ -11,7 +12,26 @@ import { SITE } from '../config/site';
     </p>
   </header>
 
-  <section class="reveal mt-2" style="--delay: 0.07s">
+  <section class="reveal mt-2" style="--delay: 0.07s" aria-labelledby="servicos-heading">
+    <div class="rounded-lg border border-line p-6 md:p-8">
+      <p class="font-mono text-xs text-soft">para serviços</p>
+      <h2 id="servicos-heading" class="mt-2 text-xl font-bold tracking-tight">
+        Precisa de um site ou de uma automação?
+      </h2>
+      <p class="mt-3 max-w-[58ch] text-sm leading-relaxed text-soft">
+        Me chama no WhatsApp e conta o que você tem em mente. A conversa inicial é sem compromisso.
+      </p>
+      <a
+        href={whatsappLink('contact')}
+        class="btn btn-solid mt-6 inline-flex min-h-[44px] items-center justify-center rounded-md border border-ink bg-ink px-5 py-3 text-sm font-bold text-paper transition-colors"
+      >
+        conversar no whatsapp
+      </a>
+      <p class="mt-3 font-mono text-xs text-soft">{SITE.whatsappLabel}</p>
+    </div>
+  </section>
+
+  <section class="reveal mt-12" style="--delay: 0.14s">
     <p class="font-mono text-xs text-soft">email</p>
     <div class="mt-2 flex flex-wrap items-center gap-3">
       <a
@@ -33,7 +53,7 @@ import { SITE } from '../config/site';
     </div>
   </section>
 
-  <section class="reveal mt-12" style="--delay: 0.14s">
+  <section class="reveal mt-12" style="--delay: 0.21s">
     <p class="font-mono text-xs text-soft">redes</p>
     <ul class="mt-2 divide-y divide-line border-y border-line">
       {
