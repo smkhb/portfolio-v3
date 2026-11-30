@@ -10,6 +10,7 @@ interface Props {
   alternates?: { hreflang: string; path: string }[];
   altHref?: string;
   noindex?: boolean;
+  ogImage?: string;
 }
 
 const {
@@ -19,11 +20,12 @@ const {
   alternates,
   altHref,
   noindex = false,
+  ogImage: ogImagePath = '/og.png',
 } = Astro.props;
 
 const trailing = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
 const canonical = new URL(trailing, Astro.site).href;
-const ogImage = new URL('/og.png', Astro.site).href;
+const ogImage = new URL(ogImagePath, Astro.site).href;
 
 
 const path = Astro.url.pathname.replace(/\/+$/, '') || '/';

@@ -222,6 +222,28 @@ html.js .reveal.visible {
   }
 }
 
+/* Marquee da página de serviços. */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 32s linear infinite;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+}
+
 .prose :where(h2) {
   font-size: 1.25rem;
   font-weight: 700;
