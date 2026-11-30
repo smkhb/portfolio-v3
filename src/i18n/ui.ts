@@ -33,7 +33,8 @@ export const ui = {
     madeWith: 'Made with',
     switchTo: 'PT',
     nav: { portfolio: 'portfolio', stack: 'stack', contact: 'contact' },
-    theme: { dark: 'dark', light: 'light', toggle: 'Switch to light theme' },
+    theme: { dark: 'dark', light: 'light', toggle: 'Switch to light theme', toggleBack: 'Switch to dark theme' },
+    langSwitch: 'View Portuguese version',
     downloadResume: 'download resume',
   },
   pt: {
@@ -42,7 +43,8 @@ export const ui = {
     madeWith: 'Feito com',
     switchTo: 'EN',
     nav: { portfolio: 'portfólio', services: 'serviços', stack: 'stack', contact: 'contato' },
-    theme: { dark: 'escuro', light: 'claro', toggle: 'Mudar para o tema claro' },
+    theme: { dark: 'escuro', light: 'claro', toggle: 'Mudar para o tema claro', toggleBack: 'Mudar para o tema escuro' },
+    langSwitch: 'Ver versão em inglês',
     downloadResume: 'baixar currículo',
   },
 };

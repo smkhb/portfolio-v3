@@ -101,6 +101,30 @@ footer a.btn-solid:hover {
   border-color: color-mix(in oklab, var(--c-ink), var(--c-paper) 12%);
 }
 
+/* Seta dos botões da home: desliza no hover, se o visitante aceitar movimento. */
+@media (prefers-reduced-motion: no-preference) {
+  .btn-arrow {
+    transition: transform 0.2s ease;
+  }
+  .btn:hover .btn-arrow,
+  .btn:focus-visible .btn-arrow {
+    transform: translateX(0.25rem);
+  }
+}
+
+/* Controles de terminal no menu: foco visível e área de toque. */
+.terminal-control:focus-visible {
+  outline: 2px solid var(--c-accent);
+  outline-offset: 3px;
+}
+
+/* Troca de tema: o círculo anima por clip-path, então a transição padrão sai. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
 .brand {
   overflow: hidden;
   height: 1.5em;
