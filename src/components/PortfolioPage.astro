@@ -16,9 +16,9 @@ const cv = SITE.cv[lang];
 
 const copy = {
   pt: {
-    title: 'Portfólio — Samuel Bernardo',
+    title: 'Portfólio — Samuel Bernardo, desenvolvedor backend / full-stack',
     description:
-      'Portfólio de Samuel Bernardo, desenvolvedor backend / full-stack em Florianópolis. Projetos, experiência, formação e stack.',
+      'Desenvolvedor backend / full-stack júnior. Projetos em Node.js, TypeScript, NestJS e PostgreSQL, experiência e currículo em PDF.',
     label: 'buscando vaga júnior · backend / full-stack',
     heading: 'Portfólio',
     role: 'Desenvolvedor Backend / Full-stack',
@@ -39,9 +39,9 @@ const copy = {
     contactCv: 'baixar currículo em PDF',
   },
   en: {
-    title: 'Portfolio — Samuel Bernardo',
+    title: 'Portfolio — Samuel Bernardo, Backend / Full-stack Developer',
     description:
-      'Portfolio of Samuel Bernardo, backend / full-stack developer in Florianópolis, Brazil. Projects, experience, education and stack.',
+      'Junior backend / full-stack developer from Brazil, open to remote roles. Node.js, TypeScript, NestJS and PostgreSQL projects, experience and resume (PDF).',
     label: 'open to junior backend / full-stack roles',
     heading: 'Portfolio',
     role: 'Backend / Full-stack Developer',
@@ -182,7 +182,12 @@ const linkedin = SITE.socials.find((s) => s.label === 'LinkedIn');
 const github = SITE.socials.find((s) => s.label === 'GitHub');
 ---
 
-<Base lang={isPt ? 'pt-BR' : 'en'} title={t.title} description={t.description}>
+<Base
+  lang={isPt ? 'pt-BR' : 'en'}
+  title={t.title}
+  description={t.description}
+  ogImage={isPt ? '/og.png' : '/og-en.png'}
+>
   <header class="rise pt-14 pb-10">
     <p class="flex items-center gap-2 font-mono text-xs text-soft">
       <span class="size-2 shrink-0 rounded-full bg-accent" aria-hidden="true"></span>

@@ -2,12 +2,12 @@
 import '../styles/global.css';
 import { SITE } from '../config/site';
 import { ui, isPt, routes, languageSwitch } from '../i18n/ui';
+import { alternatesFor } from '../i18n/alternates';
 
 interface Props {
   title?: string;
   description?: string;
   lang?: string;
-  alternates?: { hreflang: string; path: string }[];
   altHref?: string;
   noindex?: boolean;
   ogImage?: string;
@@ -17,7 +17,6 @@ const {
   title = SITE.title,
   description = SITE.description,
   lang = 'pt-BR',
-  alternates,
   altHref,
   noindex = false,
   ogImage: ogImagePath = '/og.png',
@@ -29,6 +28,7 @@ const ogImage = new URL(ogImagePath, Astro.site).href;
 
 
 const path = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const alternates = alternatesFor(path);
 const pt = isPt(lang);
 const t = ui[pt ? 'pt' : 'en']; // translation object
 const home = pt ? routes.pt.home : routes.en.home;
@@ -80,7 +80,6 @@ const isCurrent = (href: string) =>
     )}
     {
       !noindex &&
-        Array.isArray(alternates) &&
         alternates.map((a) => (
           <link rel="alternate" hreflang={a.hreflang} href={new URL(a.path, Astro.site).href} />
         ))

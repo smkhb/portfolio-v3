@@ -42,6 +42,16 @@ Fixed dark theme (`#141414`). Links keep the text color with a colored underline
 | `pnpm dev` | Dev server at `localhost:4321` |
 | `pnpm build` | Production build to `./dist/` |
 | `pnpm preview` | Serve the build locally |
+| `pnpm og` | Regenerate `public/og.png` and `public/og-en.png` |
+
+### 🖼️ Social images
+
+`pnpm og` runs `scripts/og.mjs`, which draws the 1200×630 Open Graph cards and writes
+`public/og.png` (PT) and `public/og-en.png` (EN). Text is converted to outlines with
+`fontkit` from the iA Writer Mono files in `node_modules/@fontsource/ia-writer-mono`,
+so the script needs no network and no font installed on the system. Edit the copy or
+colors at the top of the script and run it again. Every page uses one of the two:
+`/og.png` for PT, `/og-en.png` for EN.
 
 ## 🗂️ What to edit where
 
