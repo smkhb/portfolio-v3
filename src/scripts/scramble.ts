@@ -11,10 +11,10 @@ const FRAME_MS = 40;
 export const reducedMotion = () =>
   typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-export function scramble(el: HTMLElement, text: string, duration = 300): Promise<void> {
+export function scramble(el: HTMLElement, text: string, duration = 300, force = false): Promise<void> {
   const from = el.textContent ?? '';
 
-  if (reducedMotion() || from === text) {
+  if (reducedMotion() || (!force && from === text)) {
     el.textContent = text;
     return Promise.resolve();
   }
@@ -51,8 +51,12 @@ export function scramble(el: HTMLElement, text: string, duration = 300): Promise
   });
 }
 
-/** Embaralha para uma prévia e volta ao texto original quando o ponteiro ou o foco sai. */
-export function scramblePreview(el: HTMLElement, preview: string, original: string) {
+/** Embaralha o próprio texto e termina nele: efeito de "sacudir" o nome do item. */
+export function shuffle(el: HTMLElement, text: string, duration = 240): Promise<void> {
+  return scramble(el, text, duration, true);
+}
+
+/** Embaralha para uma prévia e volta ao texto original quando o ponteiro ou o foco sai. */export function scramblePreview(el: HTMLElement, preview: string, original: string) {
   let running = false;
 
   const run = async (text: string) => {

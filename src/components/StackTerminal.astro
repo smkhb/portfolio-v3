@@ -1,0 +1,103 @@
+---
+import { stack } from '../data/stack';
+
+interface Props {
+  mode: 'ls' | 'tree';
+  lang: 'pt' | 'en';
+}
+
+const { mode, lang } = Astro.props;
+const t = {
+  pt: { cmd: mode === 'ls' ? 'ls ~/stack' : 'tree stack', hint: 'passe o ponteiro ou toque num item' },
+  en: { cmd: mode === 'ls' ? 'ls ~/stack' : 'tree stack', hint: 'hover or tap an item' },
+}[lang];
+---
+
+<div class="stack-term rounded-lg border border-line bg-ink/4" data-mode={mode}>
+  <div class="flex items-center gap-1.5 border-b border-line px-4 py-3" aria-hidden="true">
+    <span class="size-2 rounded-full bg-line"></span>
+    <span class="size-2 rounded-full bg-line"></span>
+    <span class="size-2 rounded-full bg-line"></span>
+  </div>
+
+  <div class="px-4 py-4 font-mono text-xs leading-relaxed sm:text-sm">
+    <p class="line flex items-baseline gap-2">
+      <span class="text-accent">~ $</span>
+      <span data-cmd>{t.cmd}</span>
+      <span data-cursor class="term-cursor text-accent" aria-hidden="true">▌</span>
+    </p>
+
+    {
+      mode === 'ls' ? (
+        <div class="mt-3 space-y-2">
+          {stack.map((grupo) => (
+            <div class="group line">
+              <p class="dir font-bold text-ink">{grupo.slug}/</p>
+              <ul class="items mt-1 flex flex-wrap gap-x-3 gap-y-1 pl-4">
+                {grupo.items.map((item) => (
+                  <li>
+                    <button
+                      type="button"
+                      class="item cursor-pointer text-soft transition-colors hover:text-ink focus-visible:text-ink"
+                      data-desc={item[lang]}
+                      aria-label={item.name}
+                    >
+                      <span aria-hidden="true" data-name>
+                        {item.name}
+                      </span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      ) : (
+        <div class="mt-3">
+          <p class="line text-ink">stack</p>
+          {stack.map((grupo, g) => {
+            const lastGroup = g === stack.length - 1;
+            const groupGlyph = lastGroup ? '└── ' : '├── ';
+            const childPad = lastGroup ? '    ' : '│   ';
+            return (
+              <>
+                <p class="line flex flex-wrap items-baseline gap-x-3">
+                  <span class="whitespace-pre text-soft" aria-hidden="true">{groupGlyph}</span>
+                  <span class="font-bold text-ink">{grupo.label[lang]}</span>
+                </p>
+                {grupo.items.map((item, i) => {
+                  const lastItem = i === grupo.items.length - 1;
+                  return (
+                    <p class="line flex items-baseline gap-x-3">
+                      <span class="shrink-0 whitespace-pre text-soft" aria-hidden="true">
+                        {childPad + (lastItem ? '└── ' : '├── ')}
+                      </span>
+                      <span class="flex min-w-0 flex-wrap items-baseline gap-x-3">
+                        <span class="text-ink">{item.name}</span>
+                        <span class="text-soft">{item[lang]}</span>
+                      </span>
+                    </p>
+                  );
+                })}
+              </>
+            );
+          })}
+        </div>
+      )
+    }
+
+    {
+      mode === 'ls' && (
+        <p class="tip line mt-4 min-h-12 text-soft" aria-live="polite">
+          → {t.hint}
+        </p>
+      )
+    }
+  </div>
+</div>
+
+<script>
+  import { initStackTerminal } from '../scripts/stack-terminal';
+
+  document.querySelectorAll<HTMLElement>('.stack-term').forEach(initStackTerminal);
+</script>

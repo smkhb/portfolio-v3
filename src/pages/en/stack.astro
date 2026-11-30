@@ -1,51 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
-
-const grupos = [
-  {
-    titulo: 'backend',
-    ferramentas: [
-      { name: 'TypeScript', use: 'Main programming language. JavaScript with static typing' },
-      { name: 'Node.js', use: 'Server-side JavaScript runtime' },
-      { name: 'Bun', use: 'Runtime and package manager for JavaScript and TypeScript' },
-      { name: 'NestJS', use: 'Framework for building scalable server-side applications' },
-      { name: 'Fastify', use: 'Fast, lightweight web framework' },
-      { name: 'Express', use: 'Minimalist web framework for Node.js' },
-      { name: 'Hono', use: 'Lightweight web framework for any runtime' },
-      { name: 'PostgreSQL', use: 'Relational database management system' },
-      { name: 'Prisma', use: 'ORM with a typed schema and migrations' },
-      { name: 'Drizzle', use: 'TypeScript ORM with typed SQL queries' },
-      { name: 'Zod', use: 'Type-safe validation and parsing' },
-      { name: 'JWT', use: 'Stateless authentication with signed tokens' },
-    ],
-  },
-  {
-    titulo: 'frontend',
-    ferramentas: [
-      { name: 'React', use: 'JavaScript library for building user interfaces' },
-      { name: 'Next.js', use: 'React framework for server-side rendering and static site generation' },
-      { name: 'Astro', use: 'Fast, static websites' },
-      { name: 'Tailwind CSS', use: 'Utility-first CSS framework' },
-    ],
-  },
-  {
-    titulo: 'testing and devops',
-    ferramentas: [
-      { name: 'Vitest', use: 'Unit and integration tests in TypeScript' },
-      { name: 'Docker', use: 'Containerization platform' },
-      { name: 'Docker Compose', use: 'Container orchestration for local environments' },
-      { name: 'GitHub Actions', use: 'CI/CD automation' },
-      { name: 'Cloudflare', use: 'Hosting and DNS' },
-    ],
-  },
-  {
-    titulo: 'tools',
-    ferramentas: [
-      { name: 'GitHub', use: 'Code and version control' },
-      { name: 'Figma', use: 'Design and prototypes' },
-    ],
-  },
-];
+import StackTerminal from '../../components/StackTerminal.astro';
 ---
 
 <Base
@@ -61,22 +16,5 @@ const grupos = [
     </p>
   </header>
 
-  {
-    grupos.map((grupo, g) => (
-      <section class="mb-10">
-        <h2 class="font-mono text-xs text-soft">{grupo.titulo}</h2>
-        <ul class="mt-3 border-t border-dashed border-line">
-          {grupo.ferramentas.map((tool, i) => (
-            <li
-              class="reveal flex items-baseline justify-between gap-6 border-b border-dashed border-line py-5"
-              style={`--delay: ${Math.min((g * 2 + i) * 0.04, 0.3)}s`}
-            >
-              <span class="font-bold tracking-tight">{tool.name}</span>
-              <span class="text-right text-sm text-soft">{tool.use}</span>
-            </li>
-          ))}
-        </ul>
-      </section>
-    ))
-  }
+  <StackTerminal mode="tree" lang="en" />
 </Base>

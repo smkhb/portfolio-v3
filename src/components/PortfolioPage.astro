@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import ProjectCard from './ProjectCard.astro';
+import StackTerminal from './StackTerminal.astro';
 import { getCollection } from 'astro:content';
 import { byOrder } from '../lib/projects';
 import { SITE } from '../config/site';
@@ -151,29 +152,6 @@ const languages = isPt
       { name: 'English', level: 'fluent' },
     ];
 
-const stack = [
-  'Node.js',
-  'TypeScript',
-  'NestJS',
-  'Fastify',
-  'Express',
-  'Bun',
-  'Hono',
-  'Prisma',
-  'Drizzle',
-  'PostgreSQL',
-  'Zod',
-  'JWT',
-  'React',
-  'Next.js',
-  'Astro',
-  'Tailwind CSS',
-  'Vitest',
-  'Docker',
-  'GitHub Actions',
-  'Cloudflare',
-];
-
 const all = (await getCollection('projects')).sort(byOrder);
 const featured = all.filter((p) => p.data.featured);
 const others = all.filter((p) => !p.data.featured);
@@ -286,9 +264,9 @@ const github = SITE.socials.find((s) => s.label === 'GitHub');
 
   <section class="mt-16">
     <h2 class="font-mono text-xs tracking-wide text-soft uppercase">{t.stack}</h2>
-    <p class="mt-5 font-mono text-xs leading-relaxed text-soft">
-      {stack.join(' · ')}
-    </p>
+    <div class="mt-5">
+      <StackTerminal mode="ls" lang={lang} />
+    </div>
     <p class="mt-5 font-mono text-xs">
       <a href={stackHref}>{t.stackLink}</a>
     </p>

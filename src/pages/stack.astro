@@ -1,51 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-
-const grupos = [
-  {
-    titulo: 'backend',
-    ferramentas: [
-      { name: 'TypeScript', use: 'Linguagem de programação principal. JavaScript com tipagem estática' },
-      { name: 'Node.js', use: 'Runtime de JavaScript no servidor' },
-      { name: 'Bun', use: 'Runtime e gerenciador de pacotes para JavaScript e TypeScript' },
-      { name: 'NestJS', use: 'Framework para construir aplicações escaláveis no servidor' },
-      { name: 'Fastify', use: 'Framework web rápido e leve' },
-      { name: 'Express', use: 'Framework web minimalista para Node.js' },
-      { name: 'Hono', use: 'Framework web leve para qualquer runtime' },
-      { name: 'PostgreSQL', use: 'Sistema de gerenciamento de banco de dados relacional' },
-      { name: 'Prisma', use: 'ORM com schema tipado e migrations' },
-      { name: 'Drizzle', use: 'ORM em TypeScript com queries SQL tipadas' },
-      { name: 'Zod', use: 'Validação e parsing com segurança de tipos' },
-      { name: 'JWT', use: 'Autenticação stateless com tokens assinados' },
-    ],
-  },
-  {
-    titulo: 'frontend',
-    ferramentas: [
-      { name: 'React', use: 'Biblioteca JavaScript para construir interfaces de usuário' },
-      { name: 'Next.js', use: 'Framework React para renderização no servidor e geração de sites estáticos' },
-      { name: 'Astro', use: 'Sites estáticos e rápidos' },
-      { name: 'Tailwind CSS', use: 'Framework CSS utility-first' },
-    ],
-  },
-  {
-    titulo: 'testes e devops',
-    ferramentas: [
-      { name: 'Vitest', use: 'Testes unitários e de integração em TypeScript' },
-      { name: 'Docker', use: 'Plataforma de conteinerização' },
-      { name: 'Docker Compose', use: 'Orquestração de containers em ambiente local' },
-      { name: 'GitHub Actions', use: 'Automação de CI/CD' },
-      { name: 'Cloudflare', use: 'Hospedagem e DNS' },
-    ],
-  },
-  {
-    titulo: 'ferramentas',
-    ferramentas: [
-      { name: 'GitHub', use: 'Código e controle de versão' },
-      { name: 'Figma', use: 'Design e protótipos' },
-    ],
-  },
-];
+import StackTerminal from '../components/StackTerminal.astro';
 ---
 
 <Base
@@ -60,22 +15,5 @@ const grupos = [
     </p>
   </header>
 
-  {
-    grupos.map((grupo, g) => (
-      <section class="mb-10">
-        <h2 class="font-mono text-xs text-soft">{grupo.titulo}</h2>
-        <ul class="mt-3 border-t border-dashed border-line">
-          {grupo.ferramentas.map((tool, i) => (
-            <li
-              class="reveal flex items-baseline justify-between gap-6 border-b border-dashed border-line py-5"
-              style={`--delay: ${Math.min((g * 2 + i) * 0.04, 0.3)}s`}
-            >
-              <span class="font-bold tracking-tight">{tool.name}</span>
-              <span class="text-right text-sm text-soft">{tool.use}</span>
-            </li>
-          ))}
-        </ul>
-      </section>
-    ))
-  }
+  <StackTerminal mode="tree" lang="pt" />
 </Base>

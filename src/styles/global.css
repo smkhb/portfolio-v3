@@ -112,10 +112,36 @@ footer a.btn-solid:hover {
   }
 }
 
+/* Item ativo da stack: hover, foco e toque mantêm o nome em ink. */
+.stack-term .item.is-active {
+  color: var(--c-ink);
+}
+
 /* Controles de terminal no menu: foco visível e área de toque. */
 .terminal-control:focus-visible {
   outline: 2px solid var(--c-accent);
   outline-offset: 3px;
+}
+
+/* Janela de terminal: as linhas só ficam ocultas quando o JS liga a animação. */
+.stack-term[data-animate='on'] .line {
+  opacity: 0;
+  transition: opacity 0.12s linear;
+}
+.stack-term[data-animate='on'] .line.is-on {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .term-cursor {
+    animation: term-blink 1s steps(1, end) infinite;
+  }
+}
+
+@keyframes term-blink {
+  50% {
+    opacity: 0;
+  }
 }
 
 /* Troca de tema: o círculo anima por clip-path, então a transição padrão sai. */
