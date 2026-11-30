@@ -1,0 +1,110 @@
+---
+import CheckIcon from './CheckIcon.astro';
+import { prices, whatsappLink } from '../../config/services';
+
+const recursosComuns = ['Botão de WhatsApp', 'Formulário de contato', 'SEO técnico básico'];
+const pacotes = [
+  {
+    nome: 'Site Essencial',
+    preco: prices.essential,
+    itens: [
+      'Até 3 páginas',
+      'Design responsivo com layout personalizado simples',
+      ...recursosComuns,
+      'Uma rodada de ajustes',
+    ],
+    botao: 'Quero o Essencial',
+    interesse: 'essential',
+    destaque: false,
+  },
+  {
+    nome: 'Site Profissional',
+    preco: prices.professional,
+    itens: [
+      'Até 5 páginas',
+      'Design responsivo e personalizado',
+      'Estrutura de navegação organizada',
+      ...recursosComuns,
+      'Apoio na organização do conteúdo fornecido pelo cliente',
+      'Até duas rodadas de ajustes',
+    ],
+    botao: 'Quero o Profissional',
+    interesse: 'professional',
+    destaque: true,
+  },
+] as const;
+
+const extras = [
+  { titulo: 'Blog pronto pra publicar', preco: '+ R$ 497' },
+  { titulo: 'Loja virtual, login, sistema, 10+ páginas', preco: '+ R$ 997' },
+  { titulo: 'SaaS, integrações e projetos maiores', preco: 'A consultar no WhatsApp' },
+];
+---
+
+<section id="escopo" class="py-20 md:py-28" aria-labelledby="escopo-heading">
+  <h2 id="escopo-heading" class="reveal text-2xl font-bold tracking-tight md:text-3xl">
+    Seu site profissional, do seu jeito.
+  </h2>
+  <p class="reveal mt-3 text-sm text-soft">
+    Escolha a solução ideal para apresentar seu negócio com profissionalismo.
+  </p>
+
+  <div class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
+    {
+      pacotes.map((pacote, i) => (
+        <article
+          class:list={[
+            'reveal flex flex-col rounded-lg border p-6 md:p-8',
+            pacote.destaque ? 'border-accent' : 'border-line',
+          ]}
+          style={`--delay:${i * 70}ms`}
+        >
+          <div class="flex items-baseline justify-between gap-3">
+            <h3 class="text-lg font-bold tracking-tight">{pacote.nome}</h3>
+            {pacote.destaque && (
+              <span class="font-mono text-xs whitespace-nowrap text-accent">mais completo</span>
+            )}
+          </div>
+          <p class="mt-4 font-mono text-xs text-soft">A partir de</p>
+          <p class="mt-1 text-3xl font-bold tracking-tight text-accent md:text-4xl">{pacote.preco}</p>
+          <ul class="mt-6 space-y-3">
+            {pacote.itens.map((item) => (
+              <li class="flex items-start gap-2 text-sm text-soft">
+                <CheckIcon />
+                {item}
+              </li>
+            ))}
+          </ul>
+          <div class="mt-auto pt-8">
+            <a
+              href={whatsappLink(pacote.interesse)}
+              class="btn btn-solid flex min-h-[44px] w-full items-center justify-center rounded-md border border-ink bg-ink px-4 py-3 text-center text-sm font-bold text-paper transition-colors"
+            >
+              {pacote.botao}
+            </a>
+          </div>
+        </article>
+      ))
+    }
+  </div>
+
+  <p class="reveal mt-6 max-w-3xl text-xs leading-relaxed text-soft">
+    Os preços são valores de partida e podem variar conforme o escopo. Pagamento: 50% no início e
+    50% na entrega. Domínio, hospedagem, manutenção recorrente e serviços de terceiros não estão
+    inclusos.
+  </p>
+
+  <div class="reveal mt-12 border-t border-line pt-8">
+    <h3 class="font-mono text-xs tracking-wide text-soft uppercase">Adicionais</h3>
+    <ul class="mt-4 divide-y divide-line">
+      {
+        extras.map((extra) => (
+          <li class="flex flex-col gap-1 py-3 text-sm sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+            <span class="text-soft">{extra.titulo}</span>
+            <span class="font-mono text-xs text-ink">{extra.preco}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

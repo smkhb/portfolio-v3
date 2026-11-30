@@ -1,31 +1,50 @@
+export const routes = {
+  pt: {
+    home: '/',
+    services: '/servicos',
+    portfolio: '/portfolio',
+    stack: '/stack',
+    contact: '/contato',
+  },
+  en: {
+    home: '/en',
+    portfolio: '/en',
+    stack: '/en/stack',
+    contact: '/en/contact',
+  },
+} as const;
+
+/** Same page in the other language, keyed by path without trailing slash. */
+export const languageSwitch: Record<string, string> = {
+  '/': '/en',
+  '/servicos': '/en',
+  '/portfolio': '/en',
+  '/stack': '/en/stack',
+  '/contato': '/en/contact',
+  '/en': '/portfolio',
+  '/en/stack': '/stack',
+  '/en/contact': '/contato',
+};
+
 export const ui = {
   en: {
     skip: 'Skip to content',
-    role: 'Software Developer',
+    role: 'Backend / Full-stack Developer',
     madeWith: 'Made with',
     switchTo: 'PT',
-    nav: { projects: 'projects', services: 'services', blog: 'blog', stack: 'stack', contact: 'contact' },
+    nav: { portfolio: 'portfolio', stack: 'stack', contact: 'contact' },
+    theme: { dark: 'dark', light: 'light', toggle: 'Switch to light theme' },
+    downloadResume: 'download resume',
   },
   pt: {
     skip: 'Ir para o conteúdo',
-    role: 'Desenvolvedor',
+    role: 'Desenvolvedor backend / full-stack',
     madeWith: 'Feito com',
     switchTo: 'EN',
-    nav: { projects: 'projetos', services: 'serviços', blog: 'blog', stack: 'stack', contact: 'contato' },
+    nav: { portfolio: 'portfólio', services: 'serviços', stack: 'stack', contact: 'contato' },
+    theme: { dark: 'escuro', light: 'claro', toggle: 'Mudar para o tema claro' },
+    downloadResume: 'baixar currículo',
   },
 };
 
-const stripSlash = (p: string) => p.replace(/\/+$/, '') || '/';
-
 export const isPt = (lang: string) => lang.startsWith('pt');
-
-export const toPt = (path: string) => (path === '/' ? '/pt' : `/pt${stripSlash(path)}`);
-
-export function counterpart(pathname: string, pt: boolean): string {
-  const p = stripSlash(pathname);
-  if (pt) {
-    const en = p.replace(/^\/pt(?=\/|$)/, '') || '/';
-    return en === '/' ? '/' : `${en}/`;
-  }
-  return p === '/' ? '/pt/' : `/pt${p}/`;
-}

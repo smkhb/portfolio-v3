@@ -1,0 +1,37 @@
+---
+import { whatsappLink } from '../../config/services';
+---
+
+<div
+  id="sticky-cta"
+  class="fixed inset-x-0 bottom-0 z-50 translate-y-full border-t border-line bg-paper p-3 transition-transform duration-500 md:hidden"
+>
+  <a
+    href={whatsappLink('contact')}
+    class="btn btn-solid flex w-full items-center justify-center rounded-md border border-ink bg-ink py-3 text-sm font-bold text-paper"
+  >
+    conversar sobre meu projeto
+  </a>
+</div>
+
+<script>
+  const hero = document.querySelector<HTMLElement>('#hero');
+  const bar = document.querySelector<HTMLElement>('#sticky-cta');
+
+  if (hero && bar) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            bar.classList.add('translate-y-full');
+          } else {
+            bar.classList.remove('translate-y-full');
+          }
+        });
+      },
+      { threshold: 0 },
+    );
+
+    observer.observe(hero);
+  }
+</script>

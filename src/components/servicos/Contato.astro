@@ -1,0 +1,36 @@
+---
+import { SITE } from '../../config/site';
+import { whatsappLink } from '../../config/services';
+---
+
+<section id="contato" class="py-20 md:py-28" aria-labelledby="contato-heading">
+  <div class="reveal rounded-lg border border-line p-8 md:p-12">
+    <h2 id="contato-heading" class="text-2xl font-bold tracking-tight md:text-3xl">
+      Vamos tirar sua ideia do papel?
+    </h2>
+    <p class="mt-4 max-w-[58ch] text-sm leading-relaxed text-soft">
+      Precisa de um site, quer automatizar um processo ou melhorar uma solução existente? Me conta o
+      que você tem em mente e vamos conversar sobre o melhor caminho.
+    </p>
+
+    <ul class="mt-8 space-y-4 text-sm">
+      <li>
+        <span class="font-bold">WhatsApp</span>
+        <p class="mt-1 font-mono text-xs text-soft">{SITE.whatsappLabel}</p>
+      </li>
+      <li>
+        <span class="font-bold">E-mail</span>
+        <p class="mt-1 font-mono text-xs">
+          <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+        </p>
+      </li>
+    </ul>
+
+    <a
+      href={whatsappLink('contact')}
+      class="btn btn-solid mt-8 inline-flex items-center justify-center rounded-md border border-ink bg-ink px-6 py-3 text-sm font-bold text-paper transition-colors"
+    >
+      conversar no whatsapp
+    </a>
+  </div>
+</section>

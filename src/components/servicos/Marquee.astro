@@ -1,0 +1,35 @@
+---
+const itens = [
+  'Funciona no celular',
+  'Contato pelo WhatsApp',
+  'Pronto pra indexar no Google',
+  'Sites e landing pages',
+  'Atendimento inteligente',
+  'Carregamento rápido',
+  'Automações e integrações',
+];
+---
+
+<div class="overflow-hidden border-y border-line py-4">
+  <div class="marquee-track">
+    {
+      itens.map((item) => (
+        <span class="flex items-center gap-3 px-6 font-mono text-xs whitespace-nowrap text-soft">
+          {item}
+          <span aria-hidden="true">·</span>
+        </span>
+      ))
+    }
+    {
+      itens.map((item) => (
+        <span
+          class="flex items-center gap-3 px-6 font-mono text-xs whitespace-nowrap text-soft"
+          aria-hidden="true"
+        >
+          {item}
+          <span>·</span>
+        </span>
+      ))
+    }
+  </div>
+</div>

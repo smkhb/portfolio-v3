@@ -1,0 +1,116 @@
+---
+import CheckIcon from './CheckIcon.astro';
+import { prices, whatsappLink } from '../../config/services';
+
+const principais = [
+  {
+    titulo: 'Sites Institucionais',
+    descricao: 'Sites profissionais para apresentar seu negócio, seus serviços e seus canais de contato.',
+    preco: `A partir de ${prices.essential}`,
+    itens: [
+      'Design responsivo e personalizado',
+      'Pacotes de até 3 ou 5 páginas',
+      'WhatsApp, formulário e SEO técnico básico',
+    ],
+    botao: 'Quero meu site',
+    interesse: 'site',
+  },
+  {
+    titulo: 'Landing Pages',
+    descricao: 'Páginas para apresentar um produto, serviço ou campanha e captar potenciais clientes.',
+    preco: `A partir de ${prices.landing}`,
+    itens: [
+      'Página única responsiva com layout personalizado simples',
+      'Conteúdo fornecido pelo cliente',
+      'WhatsApp ou formulário básico',
+      'SEO técnico básico e uma rodada de ajustes',
+    ],
+    nota: 'Redação completa, integrações avançadas e animações elaboradas são orçadas à parte.',
+    botao: 'Quero minha landing page',
+    interesse: 'landing',
+  },
+] as const;
+
+const complementares = [
+  {
+    titulo: 'Chatbots & Atendimento Inteligente',
+    descricao:
+      'Responda dúvidas, organize contatos e qualifique clientes com opção de encaminhar a conversa para atendimento humano.',
+    botao: 'Automatizar meu atendimento',
+    interesse: 'chatbot',
+  },
+  {
+    titulo: 'Automações & Integrações com IA',
+    descricao:
+      'Conecte ferramentas e sistemas para automatizar tarefas repetitivas e organizar informações.',
+    botao: 'Quero automatizar',
+    interesse: 'automation',
+  },
+  {
+    titulo: 'Manutenção e Consultoria',
+    descricao:
+      'Corrija problemas, melhore projetos existentes e tenha orientação técnica para decidir os próximos passos.',
+    botao: 'Preciso de suporte',
+    interesse: 'maintenance',
+  },
+] as const;
+
+const grupos = [
+  { servicos: principais, grid: 'md:grid-cols-2' },
+  { servicos: complementares, grid: 'md:grid-cols-3' },
+];
+---
+
+<section id="servicos" class="py-20 md:py-28" aria-labelledby="servicos-heading">
+  <h2 id="servicos-heading" class="reveal text-2xl font-bold tracking-tight md:text-3xl">
+    O que eu faço
+  </h2>
+  <p class="reveal mt-3 max-w-lg text-sm text-soft">
+    Do seu primeiro site à automação de tarefas do dia a dia.
+  </p>
+  {
+    grupos.map((grupo, index) => (
+      <div
+        class:list={[
+          'grid grid-cols-1 gap-6',
+          grupo.grid,
+          index === 0 ? 'mt-10' : 'mt-6',
+        ]}
+      >
+        {grupo.servicos.map((servico, i) => (
+          <article
+            class="reveal flex flex-col rounded-lg border border-line p-6"
+            style={`--delay:${i * 70}ms`}
+          >
+            <h3 class="text-lg font-bold tracking-tight">{servico.titulo}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-soft">{servico.descricao}</p>
+            <p class="mt-4 font-mono text-sm text-accent">
+              {'preco' in servico ? servico.preco : 'Sob orçamento'}
+            </p>
+            {'itens' in servico && (
+              <ul class="mt-4 space-y-2">
+                {servico.itens.map((item) => (
+                  <li class="flex items-start gap-2 text-sm text-soft">
+                    <CheckIcon />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            )}
+            {'nota' in servico && (
+              <p class="mt-4 text-xs leading-relaxed text-soft">{servico.nota}</p>
+            )}
+            <div class="mt-auto pt-6">
+              <a
+                href={whatsappLink(servico.interesse)}
+                class="btn inline-flex min-h-[44px] items-center rounded-md border border-line px-4 py-2 text-xs font-bold transition-colors hover:border-accent hover:text-accent"
+              >
+                {servico.botao}
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    ))
+  }
+</section>

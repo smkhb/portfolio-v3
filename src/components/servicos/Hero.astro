@@ -1,0 +1,66 @@
+---
+import { whatsappLink } from '../../config/services';
+
+const palavras = ['Sites', 'e', 'soluções', 'digitais'];
+const palavrasDestaque = ['para', 'pequenos', 'negócios'];
+const total = palavras.length;
+---
+
+<section id="hero" class="pt-14 pb-16 md:pt-20 md:pb-24" aria-labelledby="hero-heading">
+  <div class="text-center">
+    <span
+      class="rise inline-flex items-center gap-2 rounded-full border border-line px-3 py-1.5 font-mono text-xs text-soft"
+    >
+      conversa inicial sem compromisso
+    </span>
+    <h1
+      id="hero-heading"
+      class="mx-auto mt-6 max-w-3xl text-[2rem] leading-[1.05] font-bold tracking-[-0.04em] [text-wrap:balance] sm:text-[2.5rem] md:text-[2.75rem]"
+    >
+      {
+        palavras.map((palavra, i) => (
+          <>
+            <span class="rise inline-block" style={`--delay:${i * 60}ms`}>
+              {palavra}
+            </span>{' '}
+          </>
+        ))
+      }
+      <span class="md:block">
+        {
+          palavrasDestaque.map((palavra, i) => (
+            <>
+              <span class="rise inline-block text-soft" style={`--delay:${(total + i) * 60}ms`}>
+                {palavra}
+              </span>{' '}
+            </>
+          ))
+        }
+      </span>
+    </h1>
+    <p
+      class="reveal mx-auto mt-6 max-w-xl text-sm leading-relaxed text-soft sm:text-base"
+      style="--delay:0.18s"
+    >
+      Crio sites profissionais e landing pages para apresentar seu negócio e conquistar clientes.
+      Também desenvolvo chatbots, automatizo tarefas e melhoro sistemas que você já usa.
+    </p>
+    <div
+      class="reveal mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row"
+      style="--delay:0.26s"
+    >
+      <a
+        href={whatsappLink('contact')}
+        class="btn btn-solid inline-flex min-h-[44px] w-full items-center justify-center rounded-md border border-ink bg-ink px-5 py-3 text-sm font-bold text-paper transition-colors sm:w-auto"
+      >
+        conversar no whatsapp
+      </a>
+      <a
+        href="#servicos"
+        class="btn inline-flex min-h-[44px] w-full items-center justify-center rounded-md border border-line px-5 py-3 text-sm font-bold transition-colors hover:border-accent hover:text-accent sm:w-auto"
+      >
+        explorar serviços
+      </a>
+    </div>
+  </div>
+</section>

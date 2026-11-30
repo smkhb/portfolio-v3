@@ -23,7 +23,27 @@
   --c-line: #2c2c2c;
   --c-accent: oklch(80% 0.12 var(--h));
   --c-mark: oklch(30% 0.08 var(--h));
+  /* Cores dos sublinhados aleatórios. Contraste >= 4.9:1 sobre --c-paper. */
+  --ul-1: #24d05a;
+  --ul-2: #eb4888;
+  --ul-3: #10a2f5;
+  --ul-4: #e9bc3f;
   color-scheme: dark;
+}
+
+:root[data-theme='light'] {
+  --c-paper: #f6f5f1;
+  --c-ink: #1a1a1a;
+  --c-soft: #5a5a5a;
+  --c-line: #dcdad4;
+  --c-accent: oklch(48% 0.14 var(--h));
+  --c-mark: oklch(91% 0.04 var(--h));
+  /* Versões mais escuras: contraste >= 4.9:1 sobre --c-paper. */
+  --ul-1: #0b7a3c;
+  --ul-2: #b02a63;
+  --ul-3: #0a6cb4;
+  --ul-4: #8a6400;
+  color-scheme: light;
 }
 
 @layer base {
@@ -57,6 +77,28 @@ footer a {
 
 header .brand {
   text-decoration-line: none;
+}
+
+/* Botões: sem sublinhado, mesmo com a regra de links acima. */
+header a.btn,
+main a.btn,
+footer a.btn {
+  text-decoration-line: none;
+}
+
+/* Botão preenchido: as utilities bg-ink/text-paper perdem para a regra acima. */
+header a.btn-solid,
+main a.btn-solid,
+footer a.btn-solid {
+  color: var(--c-paper);
+}
+
+/* Hover do preenchido: mantém o preenchimento, só desloca o tom. */
+main a.btn-solid:hover,
+header a.btn-solid:hover,
+footer a.btn-solid:hover {
+  background-color: color-mix(in oklab, var(--c-ink), var(--c-paper) 12%);
+  border-color: color-mix(in oklab, var(--c-ink), var(--c-paper) 12%);
 }
 
 .brand {
@@ -177,6 +219,28 @@ html.js .reveal.visible {
   to {
     opacity: 1;
     transform: none;
+  }
+}
+
+/* Marquee da página de serviços. */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 32s linear infinite;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
   }
 }
 

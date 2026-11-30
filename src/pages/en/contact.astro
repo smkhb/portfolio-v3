@@ -3,11 +3,16 @@ import Base from '../../layouts/Base.astro';
 import { SITE } from '../../config/site';
 ---
 
-<Base lang="pt-BR" title="Contato — Samuel Bernardo" description="Como falar comigo: e-mail e redes sociais.">
+<Base
+  lang="en"
+  title="Contact — Samuel Bernardo"
+  description="Email and social links, plus my resume in English for download."
+  ogImage="/og-en.png"
+>
   <header class="rise pt-16 pb-10">
-    <h1 class="text-[clamp(2.2rem,6vw,3.2rem)] font-bold leading-tight tracking-tight">Contato</h1>
+    <h1 class="text-[clamp(2.2rem,6vw,3.2rem)] font-bold leading-tight tracking-tight">Contact</h1>
     <p class="rise rise-2 mt-4 max-w-[58ch] leading-relaxed text-soft">
-      Tem um projeto em mente, uma pergunta ou só quer dar um oi? Me escreva. Fico feliz em responder.
+      Got a project in mind, a question, or just want to say hi? Write to me. I'm happy to reply.
     </p>
   </header>
 
@@ -24,17 +29,17 @@ import { SITE } from '../../config/site';
         id="copy"
         type="button"
         data-email={SITE.email}
-        data-copy="Copiar e-mail"
-        data-copied="Copiado!"
+        data-copy="Copy email"
+        data-copied="Copied!"
         class="cursor-pointer rounded-md border border-line px-3 py-1.5 font-mono text-xs transition-colors hover:border-accent hover:text-accent"
       >
-        Copiar e-mail
+        Copy email
       </button>
     </div>
   </section>
 
-  <section class="reveal mt-12" style="--delay: 0.14s">
-    <p class="font-mono text-xs text-soft">redes</p>
+  <section class="reveal mt-12" style="--delay: 0.21s">
+    <p class="font-mono text-xs text-soft">socials</p>
     <ul class="mt-2 divide-y divide-line border-y border-line">
       {
         SITE.socials.map((s) => (
@@ -47,6 +52,19 @@ import { SITE } from '../../config/site';
         ))
       }
     </ul>
+  </section>
+
+  <section class="reveal mt-12" style="--delay: 0.28s">
+    <p class="font-mono text-xs text-soft">resume</p>
+    <p class="mt-2">
+      <a
+        href={SITE.cv.en}
+        class="btn btn-solid inline-flex min-h-[44px] items-center justify-center rounded-md border border-ink bg-ink px-5 py-3 text-sm font-bold text-paper transition-colors"
+        download
+      >
+        download resume (PDF)
+      </a>
+    </p>
   </section>
 </Base>
 
