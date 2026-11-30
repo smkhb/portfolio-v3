@@ -72,13 +72,16 @@ const grupos = [
     grupos.map((grupo, index) => (
       <div
         class:list={[
-          'reveal-stagger grid grid-cols-1 gap-6',
+          'grid grid-cols-1 gap-6',
           grupo.grid,
           index === 0 ? 'mt-10' : 'mt-6',
         ]}
       >
-        {grupo.servicos.map((servico) => (
-          <article class="reveal flex flex-col rounded-lg border border-line p-6">
+        {grupo.servicos.map((servico, i) => (
+          <article
+            class="reveal flex flex-col rounded-lg border border-line p-6"
+            style={`--delay:${i * 70}ms`}
+          >
             <h3 class="text-lg font-bold tracking-tight">{servico.titulo}</h3>
             <p class="mt-2 text-sm leading-relaxed text-soft">{servico.descricao}</p>
             <p class="mt-4 font-mono text-sm text-accent">

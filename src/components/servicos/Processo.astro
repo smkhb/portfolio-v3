@@ -24,10 +24,10 @@ const etapas = [
     Como funciona
   </h2>
   <p class="reveal mt-3 max-w-lg text-sm text-soft">Um processo simples, sem surpresas.</p>
-  <ol class="reveal-stagger mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
+  <ol class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
     {
-      etapas.map((e) => (
-        <li class="reveal">
+      etapas.map((e, i) => (
+        <li class="reveal" style={`--delay:${i * 70}ms`}>
           <span class="font-mono text-xs text-soft">{e.numero}</span>
           <h3 class="mt-2 font-bold tracking-tight">{e.titulo}</h3>
           <p class="mt-1 text-sm leading-relaxed text-soft">{e.descricao}</p>

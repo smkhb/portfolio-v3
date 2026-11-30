@@ -49,18 +49,21 @@ const extras = [
     Escolha a solução ideal para apresentar seu negócio com profissionalismo.
   </p>
 
-  <div class="reveal-stagger mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
+  <div class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
     {
-      pacotes.map((pacote) => (
+      pacotes.map((pacote, i) => (
         <article
           class:list={[
             'reveal flex flex-col rounded-lg border p-6 md:p-8',
             pacote.destaque ? 'border-accent' : 'border-line',
           ]}
+          style={`--delay:${i * 70}ms`}
         >
           <div class="flex items-baseline justify-between gap-3">
             <h3 class="text-lg font-bold tracking-tight">{pacote.nome}</h3>
-            {pacote.destaque && <span class="font-mono text-xs text-accent">mais completo</span>}
+            {pacote.destaque && (
+              <span class="font-mono text-xs whitespace-nowrap text-accent">mais completo</span>
+            )}
           </div>
           <p class="mt-4 font-mono text-xs text-soft">A partir de</p>
           <p class="mt-1 text-3xl font-bold tracking-tight text-accent md:text-4xl">{pacote.preco}</p>

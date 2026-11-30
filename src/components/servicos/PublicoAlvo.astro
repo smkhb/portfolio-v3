@@ -20,10 +20,10 @@ const perfis = [
   <p class="reveal mt-3 max-w-lg text-sm text-soft">
     Se você se encaixa em um desses perfis, posso te ajudar.
   </p>
-  <ul class="reveal-stagger mt-10 border-t border-line">
+  <ul class="mt-10 border-t border-line">
     {
-      perfis.map((p) => (
-        <li class="reveal border-b border-line py-5">
+      perfis.map((p, i) => (
+        <li class="reveal border-b border-line py-5" style={`--delay:${i * 60}ms`}>
           <h3 class="font-bold tracking-tight">{p.titulo}</h3>
           <p class="mt-1 text-sm leading-relaxed text-soft">{p.descricao}</p>
         </li>
