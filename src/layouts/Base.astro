@@ -202,6 +202,27 @@ const isCurrent = (href: string) =>
         light: toggle?.dataset.labelToDark ?? 'Mudar para o tema escuro',
       };
 
+      // Uma animação por vez: a última palavra pedida é sempre a que fica.
+      let pending: string | null = null;
+      let busy = false;
+
+      const pump = async () => {
+        if (!word) return;
+        busy = true;
+        while (pending !== null) {
+          const next = pending;
+          pending = null;
+          await scramble(word, next, 240);
+        }
+        busy = false;
+      };
+
+      const animateWord = (text: string) => {
+        if (!word) return;
+        pending = text;
+        if (!busy) void pump();
+      };
+
       const applyTheme = (theme: 'dark' | 'light', animate = false) => {
         root.dataset.theme = theme;
         meta?.setAttribute('content', themeColors[theme]);
@@ -209,12 +230,23 @@ const isCurrent = (href: string) =>
         toggle?.setAttribute('aria-label', labels[theme]);
         if (dot) dot.textContent = theme === 'light' ? '○' : '●';
         if (word) {
-          if (animate) void scramble(word, words[theme], 300);
-          else word.textContent = words[theme];
+          if (animate) animateWord(words[theme]);
+          else {
+            pending = null;
+            word.textContent = words[theme];
+          }
         }
       };
 
       applyTheme(root.dataset.theme === 'light' ? 'light' : 'dark');
+
+      const currentTheme = () => (root.dataset.theme === 'light' ? 'light' : 'dark');
+      const otherTheme = () => (currentTheme() === 'light' ? 'dark' : 'light');
+
+      toggle?.addEventListener('mouseenter', () => animateWord(words[otherTheme()]));
+      toggle?.addEventListener('focus', () => animateWord(words[otherTheme()]));
+      toggle?.addEventListener('mouseleave', () => animateWord(words[currentTheme()]));
+      toggle?.addEventListener('blur', () => animateWord(words[currentTheme()]));
 
       const swap = (next: 'dark' | 'light') => {
         applyTheme(next, true);

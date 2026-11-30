@@ -56,7 +56,8 @@ export function shuffle(el: HTMLElement, text: string, duration = 240): Promise<
   return scramble(el, text, duration, true);
 }
 
-/** Embaralha para uma prévia e volta ao texto original quando o ponteiro ou o foco sai. */export function scramblePreview(el: HTMLElement, preview: string, original: string) {
+/** Embaralha para uma prévia e volta ao texto original quando o ponteiro ou o foco sai. */
+export function scramblePreview(el: HTMLElement, preview: string, original: string) {
   let running = false;
 
   const run = async (text: string) => {
