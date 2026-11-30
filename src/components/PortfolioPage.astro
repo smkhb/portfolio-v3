@@ -1,0 +1,308 @@
+---
+import Base from '../layouts/Base.astro';
+import ProjectCard from './ProjectCard.astro';
+import { getCollection } from 'astro:content';
+import { byOrder } from '../lib/projects';
+import { SITE } from '../config/site';
+
+interface Props {
+  lang: 'pt' | 'en';
+}
+
+const { lang } = Astro.props;
+const isPt = lang === 'pt';
+const locale = isPt ? 'pt-BR' : 'en';
+const cv = SITE.cv[lang];
+
+const copy = {
+  pt: {
+    title: 'Portfólio — Samuel Bernardo',
+    description:
+      'Portfólio de Samuel Bernardo, desenvolvedor backend / full-stack em Florianópolis. Projetos, experiência, formação e stack.',
+    label: 'buscando vaga júnior · backend / full-stack',
+    heading: 'Portfólio',
+    role: 'Desenvolvedor Backend / Full-stack',
+    location: 'Florianópolis, SC · aberto a vagas remotas',
+    summary:
+      'Desenvolvedor full-stack com foco em backend, formado em Análise e Desenvolvimento de Sistemas. Construo APIs testadas com Node.js, TypeScript, NestJS e PostgreSQL, usando Clean Architecture e DDD. Trabalho com desenvolvimento web desde 2023, incluindo trabalho remoto com equipes dos EUA, em inglês.',
+    download: 'baixar currículo',
+    featured: 'projetos em destaque',
+    others: 'outros projetos',
+    experience: 'experiência',
+    education: 'formação e idiomas',
+    stack: 'stack',
+    stackLink: 'ver stack completa →',
+    contact: 'contato',
+    contactHeading: 'Vamos conversar?',
+    contactText:
+      'Estou aberto a vagas júnior de backend ou full-stack, remotas ou em Florianópolis. Se o seu time procura alguém que gosta de escrever código testado e documentado, me chama.',
+    contactCv: 'baixar currículo em PDF',
+  },
+  en: {
+    title: 'Portfolio — Samuel Bernardo',
+    description:
+      'Portfolio of Samuel Bernardo, backend / full-stack developer in Florianópolis, Brazil. Projects, experience, education and stack.',
+    label: 'open to junior backend / full-stack roles',
+    heading: 'Portfolio',
+    role: 'Backend / Full-stack Developer',
+    location: 'Florianópolis, Brazil · open to remote',
+    summary:
+      'Backend-focused full-stack developer with a degree in Systems Analysis and Development. I build tested APIs with Node.js, TypeScript, NestJS and PostgreSQL, using Clean Architecture and DDD. Working in web development since 2023, including remote work with US-based teams in English.',
+    download: 'download resume',
+    featured: 'featured projects',
+    others: 'other projects',
+    experience: 'experience',
+    education: 'education and languages',
+    stack: 'stack',
+    stackLink: 'see full stack →',
+    contact: 'contact',
+    contactHeading: "Let's talk",
+    contactText:
+      'I am open to junior backend or full-stack roles, remote or in Florianópolis. If your team needs someone who likes writing tested, documented code, get in touch.',
+    contactCv: 'download resume as PDF',
+  },
+} as const;
+
+const t = copy[lang];
+
+const experience = isPt
+  ? [
+      {
+        role: 'Email Campaign Manager',
+        company: 'Raincloud Media',
+        period: 'mai/2025 – atual',
+        points: [
+          'Desenvolvo templates de e-mail em HTML e CSS e monto campanhas em Mailchimp, Salesforce Marketing Cloud e Stripo, com testes entre clientes de e-mail e análise de métricas.',
+        ],
+      },
+      {
+        role: 'Desenvolvedor Front-end e Back-end',
+        company: 'InfityWorks',
+        period: 'fev/2025 – mai/2025',
+        points: [
+          'Desenvolvi funcionalidades backend com Node.js, TypeScript, NestJS e Prisma, seguindo Clean Architecture com módulos, controllers e casos de uso.',
+          'Construí páginas com React, Next.js e TailwindCSS integradas a APIs REST, incluindo formulários com React Hook Form.',
+          'Participei da reestruturação de um e-commerce e da sua integração com a API, e de code reviews.',
+        ],
+      },
+      {
+        role: 'Desenvolvedor Web',
+        company: 'Splendor Creative Solutions',
+        period: 'jul/2023 – out/2024',
+        points: [
+          'Gerenciei servidores de sites de clientes (performance, backups e manutenção) e fiz migrações entre servidores na Hostinger.',
+          'Desenvolvi páginas responsivas em WordPress e Elementor com HTML, CSS e JavaScript, otimizadas para SEO.',
+        ],
+      },
+    ]
+  : [
+      {
+        role: 'Email Campaign Manager',
+        company: 'Raincloud Media',
+        period: 'May 2025 – Present',
+        points: [
+          'Build HTML and CSS email templates and set up campaigns in Mailchimp, Salesforce Marketing Cloud and Stripo, testing across email clients and reporting on metrics.',
+        ],
+      },
+      {
+        role: 'Front-end and Back-end Developer',
+        company: 'InfityWorks',
+        period: 'Feb 2025 – May 2025',
+        points: [
+          'Built backend features with Node.js, TypeScript, NestJS and Prisma, following Clean Architecture with modules, controllers and use cases.',
+          'Built React, Next.js and TailwindCSS pages connected to REST APIs, including React Hook Form forms.',
+          'Helped restructure an e-commerce project and its API integration; took part in code reviews.',
+        ],
+      },
+      {
+        role: 'Web Developer',
+        company: 'Splendor Creative Solutions',
+        period: 'Jul 2023 – Oct 2024',
+        points: [
+          'Managed client website servers (performance, backups and maintenance) and migrated sites between Hostinger servers.',
+          'Built responsive WordPress and Elementor pages with HTML, CSS and JavaScript, optimized for SEO.',
+        ],
+      },
+    ];
+
+const education = isPt
+  ? [
+      {
+        title: 'Tecnólogo em Análise e Desenvolvimento de Sistemas',
+        place: 'Descomplica Faculdade Digital',
+        period: 'jan/2023 – jul/2025',
+      },
+    ]
+  : [
+      {
+        title: "Associate's Degree in Systems Analysis and Development",
+        place: 'Descomplica Faculdade Digital',
+        period: 'Jan 2023 – Jul 2025',
+      },
+    ];
+
+const languages = isPt
+  ? [
+      { name: 'Português', level: 'nativo' },
+      { name: 'Inglês', level: 'fluente' },
+    ]
+  : [
+      { name: 'Portuguese', level: 'native' },
+      { name: 'English', level: 'fluent' },
+    ];
+
+const stack = [
+  'Node.js',
+  'TypeScript',
+  'NestJS',
+  'Fastify',
+  'Express',
+  'Bun',
+  'Hono',
+  'Prisma',
+  'Drizzle',
+  'PostgreSQL',
+  'Zod',
+  'JWT',
+  'React',
+  'Next.js',
+  'Astro',
+  'Tailwind CSS',
+  'Vitest',
+  'Docker',
+  'GitHub Actions',
+  'Cloudflare',
+];
+
+const all = (await getCollection('projects')).sort(byOrder);
+const featured = all.filter((p) => p.data.featured);
+const others = all.filter((p) => !p.data.featured);
+const stackHref = isPt ? '/stack' : '/en/stack';
+const linkedin = SITE.socials.find((s) => s.label === 'LinkedIn');
+const github = SITE.socials.find((s) => s.label === 'GitHub');
+---
+
+<Base lang={isPt ? 'pt-BR' : 'en'} title={t.title} description={t.description}>
+  <header class="rise pt-14 pb-10">
+    <p class="flex items-center gap-2 font-mono text-xs text-soft">
+      <span class="size-2 shrink-0 rounded-full bg-accent" aria-hidden="true"></span>
+      {t.label}
+    </p>
+    <h1 class="mt-4 text-[clamp(2rem,5.5vw,2.8rem)] font-bold leading-tight tracking-tight">
+      {t.heading}
+    </h1>
+    <p class="mt-3 font-bold tracking-tight">{t.role}</p>
+    <p class="mt-1 font-mono text-xs text-soft">{t.location}</p>
+    <p class="mt-5 max-w-[58ch] text-[1.05rem] leading-relaxed text-soft">{t.summary}</p>
+
+    <div class="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+      <a
+        href={cv}
+        download
+        class="btn btn-solid inline-flex w-full items-center justify-center gap-2 rounded-md border border-ink bg-ink px-4 py-2 font-bold text-paper transition-colors sm:w-auto"
+      >
+        {t.download} <span aria-hidden="true">↓</span>
+      </a>
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-xs">
+        {linkedin && <a href={linkedin.url} target="_blank" rel="noopener noreferrer">LinkedIn</a>}
+        {github && <a href={github.url} target="_blank" rel="noopener noreferrer">GitHub</a>}
+        <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="mt-10">
+    <h2 class="font-mono text-xs tracking-wide text-soft uppercase">{t.featured}</h2>
+    <ul class="mt-5 space-y-5">
+      {featured.map((p, i) => <ProjectCard project={p} index={i} tag="h3" lang={locale} />)}
+    </ul>
+
+    <h2 class="mt-12 font-mono text-xs tracking-wide text-soft uppercase">{t.others}</h2>
+    <ul class="mt-5 space-y-5">
+      {
+        others.map((p, i) => (
+          <ProjectCard project={p} index={i + featured.length} tag="h3" lang={locale} />
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="mt-16">
+    <h2 class="font-mono text-xs tracking-wide text-soft uppercase">{t.experience}</h2>
+    <ul class="mt-5 divide-y divide-line border-y border-line">
+      {
+        experience.map((job) => (
+          <li class="py-5">
+            <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+              <p class="font-bold tracking-tight">
+                {job.role} <span class="font-normal text-soft">· {job.company}</span>
+              </p>
+              <span class="font-mono text-xs text-soft">{job.period}</span>
+            </div>
+            <ul class="mt-3 space-y-2 text-sm leading-relaxed text-soft">
+              {job.points.map((point) => (
+                <li class="flex gap-2">
+                  <span aria-hidden="true" class="shrink-0">
+                    ·
+                  </span>
+                  <span>{point}</span>
+                </li>
+              ))}
+            </ul>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="mt-16">
+    <h2 class="font-mono text-xs tracking-wide text-soft uppercase">{t.education}</h2>
+    <ul class="mt-5 divide-y divide-line border-y border-line">
+      {
+        education.map((item) => (
+          <li class="py-5">
+            <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+              <p class="font-bold tracking-tight">{item.title}</p>
+              <span class="font-mono text-xs text-soft">{item.period}</span>
+            </div>
+            <p class="mt-1 text-sm text-soft">{item.place}</p>
+          </li>
+        ))
+      }
+      <li class="py-5">
+        <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+          <p class="font-bold tracking-tight">
+            {languages.map((l) => `${l.name} (${l.level})`).join(' · ')}
+          </p>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <section class="mt-16">
+    <h2 class="font-mono text-xs tracking-wide text-soft uppercase">{t.stack}</h2>
+    <ul class="mt-5 flex flex-wrap gap-2 font-mono text-xs">
+      {
+        stack.map((item) => (
+          <li class="rounded-full bg-mark px-2 py-0.5 text-ink">{item}</li>
+        ))
+      }
+    </ul>
+    <p class="mt-5 font-mono text-xs">
+      <a href={stackHref}>{t.stackLink}</a>
+    </p>
+  </section>
+
+  <section class="mt-16 pb-4">
+    <h2 class="font-mono text-xs tracking-wide text-soft uppercase">{t.contact}</h2>
+    <div class="mt-5 rounded-xl border border-line p-6 sm:p-8">
+      <p class="text-xl font-bold tracking-tight">{t.contactHeading}</p>
+      <p class="mt-3 max-w-[58ch] text-sm leading-relaxed text-soft">{t.contactText}</p>
+      <ul class="mt-6 space-y-2 font-mono text-xs">
+        <li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
+        {linkedin && <li><a href={linkedin.url} target="_blank" rel="noopener noreferrer">LinkedIn</a></li>}
+        <li><a href={cv} download>{t.contactCv}</a></li>
+      </ul>
+    </div>
+  </section>
+</Base>
