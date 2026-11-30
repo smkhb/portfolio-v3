@@ -1,7 +1,7 @@
 ---
 import '../styles/global.css';
 import { SITE } from '../config/site';
-import { ui, isPt, toPt, counterpart } from '../i18n/ui';
+import { ui, isPt, routes, languageSwitch } from '../i18n/ui';
 
 interface Props {
   title?: string;
@@ -15,7 +15,7 @@ interface Props {
 const {
   title = SITE.title,
   description = SITE.description,
-  lang = 'en',
+  lang = 'pt-BR',
   alternates,
   altHref,
   noindex = false,
@@ -29,16 +29,20 @@ const ogImage = new URL('/og.png', Astro.site).href;
 const path = Astro.url.pathname.replace(/\/+$/, '') || '/';
 const pt = isPt(lang);
 const t = ui[pt ? 'pt' : 'en']; // translation object
-const home = pt ? '/pt' : '/';
-const enPath = pt ? counterpart(Astro.url.pathname, true) : trailing;
-const ptPath = pt ? trailing : counterpart(Astro.url.pathname, false);
-const nav = [
-  { key: 'projects', href: '/projects' },
-  { key: 'services', href: '/services' },
-  { key: 'blog', href: '/blog' },
-  { key: 'stack', href: '/stack' },
-  { key: 'contact', href: '/contact' },
-] as const;
+const home = pt ? routes.pt.home : routes.en.home;
+const switchHref = altHref ?? languageSwitch[path] ?? (pt ? routes.en.home : routes.pt.home);
+const nav = pt
+  ? [
+      { key: 'portfolio', href: routes.pt.portfolio },
+      { key: 'services', href: routes.pt.services },
+      { key: 'stack', href: routes.pt.stack },
+      { key: 'contact', href: routes.pt.contact },
+    ]
+  : [
+      { key: 'portfolio', href: routes.en.portfolio },
+      { key: 'stack', href: routes.en.stack },
+      { key: 'contact', href: routes.en.contact },
+    ];
 const isCurrent = (href: string) =>
   path === href || (href !== home && path.startsWith(href + '/'));
 ---
@@ -73,16 +77,9 @@ const isCurrent = (href: string) =>
     )}
     {
       !noindex &&
-        (Array.isArray(alternates) ? (
-          alternates.map((a) => (
-            <link rel="alternate" hreflang={a.hreflang} href={new URL(a.path, Astro.site).href} />
-          ))
-        ) : (
-          <>
-            <link rel="alternate" hreflang="en-US" href={new URL(enPath, Astro.site).href} />
-            <link rel="alternate" hreflang="pt-BR" href={new URL(ptPath, Astro.site).href} />
-            <link rel="alternate" hreflang="x-default" href={new URL(enPath, Astro.site).href} />
-          </>
+        Array.isArray(alternates) &&
+        alternates.map((a) => (
+          <link rel="alternate" hreflang={a.hreflang} href={new URL(a.path, Astro.site).href} />
         ))
     }
     <script is:inline>
@@ -109,12 +106,11 @@ const isCurrent = (href: string) =>
         <nav aria-label="Main" class="flex w-full flex-wrap items-baseline justify-center gap-4 text-[0.9rem] sm:w-auto sm:justify-end">
           {
             nav.map((item) => {
-              const href = pt ? toPt(item.href) : item.href;
               return (
                 <a
-                  href={href}
-                  aria-current={isCurrent(href) ? 'page' : undefined}
-                  class:list={[isCurrent(href) ? 'font-bold' : 'text-soft']}
+                  href={item.href}
+                  aria-current={isCurrent(item.href) ? 'page' : undefined}
+                  class:list={[isCurrent(item.href) ? 'font-bold' : 'text-soft']}
                 >
                   {t.nav[item.key]}
                 </a>
@@ -122,7 +118,7 @@ const isCurrent = (href: string) =>
             })
           }
           <a
-            href={altHref ?? counterpart(Astro.url.pathname, pt)}
+            href={switchHref}
             hreflang={pt ? 'en-US' : 'pt-BR'}
             lang={pt ? 'en' : 'pt-BR'}
             class="basis-full text-center font-mono text-xs text-soft sm:basis-auto sm:text-right"
