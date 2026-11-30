@@ -198,7 +198,7 @@ const github = SITE.socials.find((s) => s.label === 'GitHub');
     </h1>
     <p class="mt-3 font-bold tracking-tight">{t.role}</p>
     <p class="mt-1 font-mono text-xs text-soft">{t.location}</p>
-    <p class="mt-5 max-w-[58ch] text-[1.05rem] leading-relaxed text-soft">{t.summary}</p>
+    <p class="mt-5 text-[1.05rem] leading-relaxed text-soft">{t.summary}</p>
 
     <div class="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
       <a
@@ -286,13 +286,9 @@ const github = SITE.socials.find((s) => s.label === 'GitHub');
 
   <section class="mt-16">
     <h2 class="font-mono text-xs tracking-wide text-soft uppercase">{t.stack}</h2>
-    <ul class="mt-5 flex flex-wrap gap-2 font-mono text-xs">
-      {
-        stack.map((item) => (
-          <li class="rounded-full bg-mark px-2 py-0.5 text-ink">{item}</li>
-        ))
-      }
-    </ul>
+    <p class="mt-5 font-mono text-xs leading-relaxed text-soft">
+      {stack.join(' · ')}
+    </p>
     <p class="mt-5 font-mono text-xs">
       <a href={stackHref}>{t.stackLink}</a>
     </p>
@@ -302,7 +298,7 @@ const github = SITE.socials.find((s) => s.label === 'GitHub');
     <h2 class="font-mono text-xs tracking-wide text-soft uppercase">{t.contact}</h2>
     <div class="mt-5 rounded-xl border border-line p-6 sm:p-8">
       <p class="text-xl font-bold tracking-tight">{t.contactHeading}</p>
-      <p class="mt-3 max-w-[58ch] text-sm leading-relaxed text-soft">{t.contactText}</p>
+      <p class="mt-3 text-sm leading-relaxed text-soft">{t.contactText}</p>
       <ul class="mt-6 space-y-2 font-mono text-xs">
         <li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
         {linkedin && <li><a href={linkedin.url} target="_blank" rel="noopener noreferrer">LinkedIn</a></li>}
